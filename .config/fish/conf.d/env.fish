@@ -10,15 +10,20 @@ if [ -z "$XDG_CONFIG_HOME" ]
 end
 
 if [ -z "$XDG_DATA_HOME" ]
-    set -gx XDG_DATA_HOME "$HOME/.local/share"
+  set -gx XDG_DATA_HOME "$HOME/.local/share"
 end
 
 if [ -z "$XDG_CACHE_HOME" ]
-    set -gx XDG_CACHE_HOME "$HOME/.cache"
+  set -gx XDG_CACHE_HOME "$HOME/.cache"
 end
 
 if [ -z "$FVM_CACHE_PATH" ]
-    set -gx FVM_CACHE_PATH "$HOME/.fvm-installed"
+  set -gx FVM_CACHE_PATH "$HOME/.fvm-installed"
+end
+
+# if running in wsl, we need to expose docker socket via tcp
+if [ -e /usr/bin/wslinfo ]
+  set -gx DOCKER_HOST tcp://localhost:2375
 end
 
 set -gx ANDROID_SDK /home/purzel/Android/Sdk
