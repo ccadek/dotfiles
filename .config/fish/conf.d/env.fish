@@ -32,7 +32,7 @@ set -gx EDITOR nvim
 set -gx FZF_DEFAULT_OPTS "--bind up:preview-up,down:preview-down"
 set -gx JDTLS_JVM_ARGS "-javaagent:$HOME/.local/share/java/lombok-1.18.32.jar" # download lombok from https://projectlombok.org/download
 set -gx MANPAGER "nvim +Man!"
-set -gx nvm_default_version "v16.3.0"
+set -gx nvm_default_version "v25.9.0"
 set -gx STARSHIP_CONFIG "$HOME/.config/starship/starship.toml"
 set -gx VISUAL "nvim"
 
