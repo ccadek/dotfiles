@@ -22,8 +22,11 @@ if [ -z "$FVM_CACHE_PATH" ]
 end
 
 # if running in wsl, we need to expose docker socket via tcp
+# also disable proxy on cli to avoid going through configured proxies
 if [ -e /usr/bin/wslinfo ]
   set -gx DOCKER_HOST tcp://localhost:2375
+  set -gx no_proxy localhost,127.0.0.1,::1
+  set -gx NO_PROXY $no_proxy
 end
 
 set -gx ANDROID_SDK /home/purzel/Android/Sdk
